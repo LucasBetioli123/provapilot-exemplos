@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ProvaPilot: provas novas com IA</title>
-<meta name="description" content="Copiloto de IA que lê o edital e as provas anteriores, escreve questões novas e entrega caderno e gabarito comentado para o professor revisar.">
+<title>ProvaPilot: simulados para TJ-SP, ENEM e Fuvest com IA</title>
+<meta name="description" content="Simulado completo para o TJ-SP, escrito por IA a partir do edital de 2026, com gabarito que cita a lei. Também ENEM, Fuvest, Polícia Militar e residências.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="ProvaPilot: o copiloto de IA para criar provas">
-<meta property="og:description" content="Veja o vídeo, resolva uma questão e baixe seis provas de exemplo com gabarito comentado.">
+<meta property="og:title" content="Simulado completo para o TJ-SP, escrito por IA">
+<meta property="og:description" content="70 questões no estilo Vunesp, com gabarito comentado. Baixe também ENEM, segunda fase da Fuvest, Polícia Militar e residências.">
 <meta property="og:url" content="https://lucasbetioli123.github.io/provapilot-exemplos/">
 <meta property="og:image" content="https://lucasbetioli123.github.io/provapilot-exemplos/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -71,6 +71,7 @@ p{margin:0 0 14px;max-width:66ch}
 .set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;list-style:none;padding:0;margin:0}
 .set .pg{display:block;height:250px;overflow:hidden;background:var(--tint);border-radius:12px;padding:22px 22px 0}
 .set img{width:100%;border-radius:3px 3px 0 0;box-shadow:0 4px 18px #0a1c6633}
+.set li:first-child{grid-column:span 2}.set li:first-child .pg{display:flex;align-items:flex-start;gap:22px}.set li:first-child .pg img{width:calc(50% - 11px)}
 .set h3{margin:16px 0 4px}
 .set p{color:var(--soft);font-size:16px;margin:0 0 6px}
 .dl{display:flex;flex-wrap:wrap;gap:0 18px}
@@ -100,7 +101,7 @@ footer p{max-width:90ch;margin:0}
 .set{grid-template-columns:repeat(2,minmax(0,1fr))}
 .steps{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:560px){.set,.nums{grid-template-columns:minmax(0,1fr)}.nums{gap:24px}}
+@media(max-width:560px){.set,.nums{grid-template-columns:minmax(0,1fr)}.set li:first-child{grid-column:auto}.nums{gap:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -108,18 +109,18 @@ footer p{max-width:90ch;margin:0}
 <header class="band hero"><div class="in">
 <div class="logo">ProvaPilot</div>
 <div class="say">
-<h1>Peça a prova. Receba caderno e gabarito comentado.</h1>
-<p>Um copiloto de IA que lê o edital e as provas anteriores, escreve questões novas e monta tudo para o professor revisar.</p>
-<div class="go"><a class="btn" href="#video">Ver o vídeo</a><a class="btn b" href="#provas">Baixar provas de exemplo</a></div>
+<h1>Simulado completo para o TJ-SP, escrito por IA.</h1>
+<p>70 questões no estilo Vunesp, pelo edital de 2026, com gabarito que cita o artigo da lei. O ProvaPilot também faz ENEM, Fuvest, Polícia Militar e residências.</p>
+<div class="go"><a class="btn" href="provas/tj-sp-caderno.pdf">Baixar a prova do TJ-SP</a><a class="btn b" href="#video">Ver o vídeo</a></div>
 </div>
-<div class="fan"><img src="img/h3.jpg" alt=""><img src="img/h4.jpg" alt=""><img src="img/h2.jpg" alt="Página de uma prova de residência em física médica criada pelo ProvaPilot"></div>
+<div class="fan"><img src="img/fuvest-capa.jpg" alt=""><img src="img/enem-capa.jpg" alt=""><img src="img/tj-sp.jpg" alt="Capa do simulado para Escrevente Técnico Judiciário do TJ-SP, ao lado dos simulados ENEM e Fuvest"></div>
 </div></header>
 
 <main>
 <section class="band" id="questao"><div class="in try">
 <div>
 <h2>Resolva uma questão</h2>
-<p class="lead">São quatro exemplos tirados das provas desta página. Marque uma resposta para ver o comentário do gabarito.</p>
+<p class="lead">São cinco exemplos tirados das provas desta página. Marque uma resposta para ver o comentário do gabarito.</p>
 <div class="tabs" id="tabs"></div>
 </div>
 <div class="q" id="q" aria-live="polite"></div>
@@ -127,15 +128,15 @@ footer p{max-width:90ch;margin:0}
 
 <section class="band film" id="video"><div class="in">
 <div>
-<h2>Um simulado de 90 questões em 55 segundos de vídeo</h2>
-<p>O pedido foi um simulado no estilo Fuvest. O vídeo mostra as questões, a separação por disciplina e nível, a comparação com provas anteriores e o gabarito.</p>
+<h2>Do pedido ao gabarito em um minuto de vídeo</h2>
+<p>O pedido foi um simulado no estilo Fuvest. O vídeo mostra as questões, a separação por disciplina e nível, a comparação com provas anteriores e o gabarito. No fim aparece a prova do TJ-SP.</p>
 <p>A narração usa voz sintética.</p>
 </div>
 <video controls playsinline preload="none" poster="img/capa.jpg" src="provapilot.mp4" aria-label="Vídeo de apresentação do ProvaPilot"></video>
 </div></section>
 
 <section class="band" id="provas"><div class="in">
-<h2>Seis provas para baixar</h2>
+<h2>Oito provas para baixar</h2>
 <p class="lead">Questões originais, escritas por IA. Nenhum professor da área revisou estes exemplos ainda, então use só para conhecer o resultado.</p>
 <ul class="set" id="set"></ul>
 </div></section>
@@ -155,9 +156,9 @@ footer p{max-width:90ch;margin:0}
 <section class="band"><div class="in">
 <h2>O que já foi testado</h2>
 <dl class="nums">
-<div><dt>70 de 70</dt><dd>respostas da revisão às cegas iguais ao gabarito, em quatro das provas acima. Três enunciados imprecisos foram reescritos depois dela.</dd></div>
-<div><dt>3.494</dt><dd>questões anteriores comparadas com o simulado do vídeo, sem alerta de semelhança.</dd></div>
-<div><dt>124</dt><dd>testes automáticos do código, todos aprovados.</dd></div>
+<div><dt>139 de 140</dt><dd>respostas da revisão às cegas iguais ao gabarito, em cinco das provas acima. Na do TJ-SP, o revisor errou uma por usar a regra anterior à Emenda nº 138/2025. Cinco enunciados foram reescritos.</dd></div>
+<div><dt>3.564</dt><dd>questões anteriores comparadas com as provas do TJ-SP e do ENEM, sem alerta de semelhança.</dd></div>
+<div><dt>126</dt><dd>testes automáticos do código, todos aprovados.</dd></div>
 </dl>
 <div class="two">
 <div><h3>Decisões do projeto</h3><ul>
@@ -170,13 +171,15 @@ footer p{max-width:90ch;margin:0}
 <li>Não usa radiografia, eletrocardiograma, lâmina nem foto. Gráficos e diagramas, sim.</li>
 <li>O nível de dificuldade é uma estimativa. Falta medir com turmas reais.</li>
 <li>A comparação cobre as provas do acervo, não toda a internet.</li>
+<li>ENEM, Fuvest e Guariba ainda não passaram pela revisão às cegas de outra IA.</li>
+<li>O simulado do TJ-SP não inclui a redação nem as Resoluções nº 850/2021 e nº 963/2025. Dentro de Direito, a divisão segue a prova de 2025.</li>
 <li>Não substitui a leitura de um professor da área.</li>
 </ul></div>
 </div>
 </div></section>
 
 <section class="band end"><div class="in">
-<h2>Procuro um cursinho para o primeiro piloto</h2>
+<h2>Procuro um cursinho ou preparatório para o primeiro piloto</h2>
 <p>Você escolhe a prova, eu preparo um simulado e o seu professor avalia. Me chame no LinkedIn ou use o contato do meu perfil no GitHub.</p>
 <a class="btn" href="https://github.com/LucasBetioli123">Falar com Lucas Betioli</a>
 </div></section>
@@ -187,17 +190,20 @@ footer p{max-width:90ch;margin:0}
 <script>
 {
 const Q=[
-{n:'Física médica',t:'Um próton (m = 1,67 × 10⁻²⁷ kg; q = 1,6 × 10⁻¹⁹ C) move-se a 2,0 × 10⁷ m/s, perpendicularmente a um campo magnético uniforme de 1,5 T.\n\nDesprezando efeitos relativísticos, o raio da trajetória é de aproximadamente:',o:['7,0 cm.','21 cm.','14 cm.','31 cm.'],c:2,w:'A força magnética é a resultante centrípeta: qvB = mv²/r, logo r = mv/(qB) ≈ 0,14 m. Multiplicar por B em vez de dividir leva a cerca de 31 cm.'},
+{n:'TJ-SP',l:'ABCDE',t:'Nádia, escrevente de uma vara cível, procura a autora de uma ação e exige R$ 800,00 para dar andamento ao processo, dizendo que, sem o pagamento, os autos ficarão parados. A autora se recusa a pagar e comunica o fato ao juiz.\n\nCom base no Código Penal, é correto afirmar que Nádia',o:['não cometeu crime, uma vez que a vantagem não foi paga.','cometeu corrupção passiva, consumada com a recusa da autora.','cometeu concussão na forma tentada, pois nada chegou a receber.','cometeu prevaricação, pois pretendia retardar ato de ofício.','cometeu concussão, consumada com a exigência da vantagem.'],c:4,w:'O núcleo do art. 316 do Código Penal é “exigir” vantagem indevida em razão da função. O crime é formal: consuma-se com a exigência, sem depender do recebimento.'},
+{n:'ENEM',l:'ABCDE',t:'Um chuveiro elétrico de 5,5 kW é usado diariamente por 12 minutos. Uma família compara o consumo de 30 dias com o de banhos de 8 minutos à mesma potência.\n\nQuanta energia a família economizaria nesse período?',o:['22 kWh','5,5 kWh','11 kWh','33 kWh','16,5 kWh'],c:2,w:'A economia de quatro minutos por dia soma duas horas no mês. A potência de 5,5 kW multiplicada por duas horas resulta em 11 kWh.'},
+{n:'Polícia Militar',t:'Considere as premissas: “Se há ocorrência, a guarnição se desloca” e “A guarnição se deslocou”.\n\nA conclusão “Houve ocorrência” decorre logicamente dessas premissas.',o:['Certo','Errado'],l:'CE',c:1,w:'É a falácia da afirmação do consequente. De P → Q e Q não se conclui P: a guarnição pode ter se deslocado por outro motivo, como uma ronda.'},
 {n:'Enfermagem',t:'Foram prescritos 500 mL de solução fisiológica a 0,9% para infusão em 4 horas, com equipo de macrogotas (20 gotas = 1 mL).\n\nO gotejamento deve ser ajustado para aproximadamente:',o:['21 gotas por minuto.','83 gotas por minuto.','125 gotas por minuto.','42 gotas por minuto.'],c:3,w:'500 mL × 20 = 10.000 gotas. Em 4 horas há 240 minutos. Logo, 10.000/240 ≈ 42 gotas por minuto. O valor 125 é a vazão em mL por hora.'},
-{n:'Neurologia',t:'Homem de 60 anos apresenta vertigem súbita, disfagia e rouquidão. O exame mostra síndrome de Horner à direita, ataxia dos membros direitos e perda da sensibilidade dolorosa e térmica na face direita e no hemicorpo esquerdo. A força é normal.\n\nA lesão localiza-se:',o:['na região lateral do bulbo, à direita.','na região medial do bulbo, à esquerda.','na base da ponte, à direita.','na cápsula interna, à esquerda.'],c:0,w:'É a síndrome de Wallenberg. A perda sensitiva é cruzada: face do lado da lesão e corpo do lado oposto. A força normal afasta a base da ponte e a cápsula interna.'},
-{n:'Polícia Militar',t:'Considere as premissas: “Se há ocorrência, a guarnição se desloca” e “A guarnição se deslocou”.\n\nA conclusão “Houve ocorrência” decorre logicamente dessas premissas.',o:['Certo','Errado'],l:'CE',c:1,w:'É a falácia da afirmação do consequente. De P → Q e Q não se conclui P: a guarnição pode ter se deslocado por outro motivo, como uma ronda.'}];
+{n:'Neurologia',t:'Homem de 60 anos apresenta vertigem súbita, disfagia e rouquidão. O exame mostra síndrome de Horner à direita, ataxia dos membros direitos e perda da sensibilidade dolorosa e térmica na face direita e no hemicorpo esquerdo. A força é normal.\n\nA lesão localiza-se:',o:['na região lateral do bulbo, à direita.','na região medial do bulbo, à esquerda.','na base da ponte, à direita.','na cápsula interna, à esquerda.'],c:0,w:'É a síndrome de Wallenberg. A perda sensitiva é cruzada: face do lado da lesão e corpo do lado oposto. A força normal afasta a base da ponte e a cápsula interna.'}];
 const P=[
+['tj-sp','TJ-SP: Escrevente Técnico Judiciário','70 questões no estilo Vunesp, com os blocos de matéria do edital de 2026. Ele prevê a prova para 14 de março de 2027.',0,'tj-sp-lei'],
+['enem','ENEM','90 questões do segundo dia: Ciências da Natureza e Matemática'],
+['fuvest-segunda-fase','Fuvest: segunda fase','4 questões discursivas, com critérios de correção',1],
+['policia-militar','Polícia Militar do Maranhão','20 itens de certo ou errado para soldado'],
+['enfermagem','Residência em Enfermagem','10 questões de SUS e específicas'],
 ['fisica-medica','Residência em Física Médica','25 questões, com parte em inglês'],
 ['neurologia','Neurologia','15 casos clínicos curtos'],
-['enfermagem','Residência em Enfermagem','10 questões de SUS e específicas'],
-['policia-militar','Soldado da PM do Maranhão','20 itens de certo ou errado'],
-['prefeitura-guariba','Prefeitura de Guariba','30 questões para assistente administrativo'],
-['segunda-fase','Segunda fase','4 questões discursivas, com critérios de correção',1]];
+['prefeitura-guariba','Prefeitura de Guariba','30 questões para assistente administrativo']];
 const $=i=>document.getElementById(i);
 $('tabs').innerHTML=Q.map((q,i)=>`<button type="button" data-i="${i}">${q.n}</button>`).join('');
 const show=(i,m)=>{const q=Q[i],L=q.l||'ABCD';
@@ -206,7 +212,7 @@ const show=(i,m)=>{const q=Q[i],L=q.l||'ABCD';
  $('q').onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled)show(i,+b.dataset.k)}};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
 show(0);
-$('set').innerHTML=P.map(([f,n,d,r])=>`<li><a class="pg" href="provas/${f}-caderno.pdf" aria-label="Abrir o caderno: ${n}"><img loading="lazy" src="img/${f}.jpg" alt=""></a><h3>${n}</h3><p>${d}</p><div class="dl"><a href="provas/${f}-caderno.pdf">Caderno</a><a href="provas/${f}-gabarito.pdf">Gabarito</a>${r?`<a href="provas/${f}-respostas.pdf">Folha de respostas</a>`:''}</div></li>`).join('');
+$('set').innerHTML=P.map(([f,n,d,r,x])=>`<li><a class="pg" href="provas/${f}-caderno.pdf" aria-label="Abrir o caderno: ${n}"><img loading="lazy" src="img/${f}.jpg" alt="">${x?`<img loading="lazy" src="img/${x}.jpg" alt="">`:''}</a><h3>${n}</h3><p>${d}</p><div class="dl"><a href="provas/${f}-caderno.pdf">Caderno</a><a href="provas/${f}-gabarito.pdf">Gabarito</a>${r?`<a href="provas/${f}-respostas.pdf">Folha de respostas</a>`:''}</div></li>`).join('');
 }
 </script>
 </body>

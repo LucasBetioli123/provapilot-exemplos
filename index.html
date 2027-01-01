@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProvaPilot: provas novas com IA</title>
+<meta name="description" content="Copiloto de IA que lê o edital e as provas anteriores, escreve questões novas e entrega caderno e gabarito comentado para o professor revisar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="ProvaPilot: o copiloto de IA para criar provas">
+<meta property="og:description" content="Veja o vídeo, resolva uma questão e baixe seis provas de exemplo com gabarito comentado.">
+<meta property="og:url" content="https://lucasbetioli123.github.io/provapilot-exemplos/">
+<meta property="og:image" content="https://lucasbetioli123.github.io/provapilot-exemplos/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a46d8'/><circle cx='16' cy='16' r='8' fill='%23ffb02e'/></svg>">
+<style>
+@font-face{font-family:Titulo;src:url(fontes/inter-tight.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/inter.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1020);--ink:light-dark(#10162a,#eef2ff);--soft:light-dark(#4b546e,#aab5d3);--line:light-dark(#d5dbea,#27324f);--tint:light-dark(#eaf0ff,#121b35);--link:light-dark(#1a46d8,#8fabff);--blue:#1a46d8;--amber:#ffb02e;--ok:light-dark(#0b6b3a,#6fe0a3);--no:light-dark(#a81e2c,#ff9aa4)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Texto,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--link)}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2,h3{font-family:Titulo,system-ui,sans-serif;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,62px);font-weight:700}
+h2{font-size:clamp(29px,3.6vw,44px);font-weight:700;margin-bottom:14px}
+h3{font-size:21px;font-weight:650}
+p{margin:0 0 14px;max-width:66ch}
+.lead{color:var(--soft);margin-bottom:30px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+.hero{background:var(--blue);color:#fff;overflow:hidden;padding-block:26px 0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:48px}
+.logo{grid-column:1/-1;font:700 22px Titulo,sans-serif;letter-spacing:-.02em;margin-bottom:clamp(28px,5vw,72px)}
+.say{padding-bottom:clamp(40px,7vw,104px)}
+.say p{font-size:19px;color:#dfe7ff;margin:22px 0 30px;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:10px;font-weight:650;text-decoration:none;background:var(--amber);color:#1b1300}
+.btn.b{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff8c}
+.fan{position:relative;min-height:440px}
+.fan img{position:absolute;width:62%;border-radius:4px;box-shadow:0 18px 40px #0a1c6666}
+.fan img:nth-child(1){left:0;top:70px;transform:rotate(-9deg)}
+.fan img:nth-child(2){right:-4%;top:30px;transform:rotate(8deg)}
+.fan img:nth-child(3){left:20%;top:0;transform:rotate(-1deg)}
+
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px}
+.tabs{display:grid;gap:8px;align-content:start}
+.tabs button{font:600 17px Texto,sans-serif;text-align:left;min-height:52px;padding:10px 16px;border:0;border-radius:10px;background:var(--tint);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.q{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.q p{white-space:pre-line}
+.op{display:flex;gap:14px;align-items:center;width:100%;min-height:48px;padding:6px 8px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.op:hover:not(:disabled){background:var(--tint)}
+.op:disabled{cursor:default}
+.op i{flex:none;display:grid;place-items:center;width:32px;height:32px;border:2px solid currentColor;border-radius:50%;font:650 14px Texto,sans-serif}
+.op.ok{color:var(--ok);font-weight:650}.op.no{color:var(--no)}
+.op.ok i,.op.no i{background:currentColor}.op.ok i b,.op.no i b{color:var(--bg)}
+.why{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.why p{margin:0}
+
+.film{background:#030817;color:#f5f8ff}
+.film .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:48px;align-items:center}
+.film p{color:#b4c3e6}
+.film video{width:100%;aspect-ratio:4/5;border-radius:14px;background:#030817}
+
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;list-style:none;padding:0;margin:0}
+.set .pg{display:block;height:250px;overflow:hidden;background:var(--tint);border-radius:12px;padding:22px 22px 0}
+.set img{width:100%;border-radius:3px 3px 0 0;box-shadow:0 4px 18px #0a1c6633}
+.set h3{margin:16px 0 4px}
+.set p{color:var(--soft);font-size:16px;margin:0 0 6px}
+.dl{display:flex;flex-wrap:wrap;gap:0 18px}
+.dl a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+.flow{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding:0;margin:0;list-style:none}
+.steps li{border-top:4px solid var(--blue);padding-top:14px}
+.steps p{font-size:16px;color:var(--soft);margin:6px 0 0}
+.steps li:last-child{border-color:var(--amber)}
+
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0 0 48px}
+.nums dt{font:700 clamp(40px,6vw,72px)/1 Titulo,sans-serif;letter-spacing:-.04em;color:var(--link)}
+.nums dd{margin:10px 0 0;color:var(--soft);font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.two ul{margin:14px 0 0;padding-left:20px}.two li{margin-bottom:10px}
+
+.end{background:var(--blue);color:#fff}
+.end p{color:#dfe7ff;font-size:19px;max-width:56ch}
+footer{font-size:15px;color:var(--soft)}footer.band{padding-block:28px}
+footer p{max-width:90ch;margin:0}
+@media(max-width:860px){
+.hero .in,.try,.film .in,.two{grid-template-columns:minmax(0,1fr)}
+.say{padding-bottom:36px}.fan{min-height:0;height:78vw;max-height:520px}
+.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{font-size:16px}
+.film video{max-width:420px;margin:auto}
+.set{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){.set,.nums{grid-template-columns:minmax(0,1fr)}.nums{gap:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<div class="logo">ProvaPilot</div>
+<div class="say">
+<h1>Peça a prova. Receba caderno e gabarito comentado.</h1>
+<p>Um copiloto de IA que lê o edital e as provas anteriores, escreve questões novas e monta tudo para o professor revisar.</p>
+<div class="go"><a class="btn" href="#video">Ver o vídeo</a><a class="btn b" href="#provas">Baixar provas de exemplo</a></div>
+</div>
+<div class="fan"><img src="img/h3.jpg" alt=""><img src="img/h4.jpg" alt=""><img src="img/h2.jpg" alt="Página de uma prova de residência em física médica criada pelo ProvaPilot"></div>
+</div></header>
+
+<main>
+<section class="band" id="questao"><div class="in try">
+<div>
+<h2>Resolva uma questão</h2>
+<p class="lead">São quatro exemplos tirados das provas desta página. Marque uma resposta para ver o comentário do gabarito.</p>
+<div class="tabs" id="tabs"></div>
+</div>
+<div class="q" id="q" aria-live="polite"></div>
+</div></section>
+
+<section class="band film" id="video"><div class="in">
+<div>
+<h2>Um simulado de 90 questões em 55 segundos de vídeo</h2>
+<p>O pedido foi um simulado no estilo Fuvest. O vídeo mostra as questões, a separação por disciplina e nível, a comparação com provas anteriores e o gabarito.</p>
+<p>A narração usa voz sintética.</p>
+</div>
+<video controls playsinline preload="none" poster="img/capa.jpg" src="provapilot.mp4" aria-label="Vídeo de apresentação do ProvaPilot"></video>
+</div></section>
+
+<section class="band" id="provas"><div class="in">
+<h2>Seis provas para baixar</h2>
+<p class="lead">Questões originais, escritas por IA. Nenhum professor da área revisou estes exemplos ainda, então use só para conhecer o resultado.</p>
+<ul class="set" id="set"></ul>
+</div></section>
+
+<section class="band flow"><div class="in">
+<h2>Do pedido ao caderno</h2>
+<p class="lead">Um script confere cada etapa antes de liberar a próxima.</p>
+<ol class="steps">
+<li><h3>Pesquisa</h3><p>Procura o edital, a banca e as provas anteriores publicadas.</p></li>
+<li><h3>Medida</h3><p>Conta questões por matéria, alternativas e tamanho dos enunciados.</p></li>
+<li><h3>Escrita</h3><p>Cria questões novas na mesma proporção, com a fonte de leis e protocolos.</p></li>
+<li><h3>Revisão às cegas</h3><p>Outra IA resolve a prova sem ver o gabarito. Divergência volta para correção.</p></li>
+<li><h3>Professor</h3><p>Lê, ajusta e aprova. Essa etapa continua sendo humana.</p></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>O que já foi testado</h2>
+<dl class="nums">
+<div><dt>70 de 70</dt><dd>respostas da revisão às cegas iguais ao gabarito, em quatro das provas acima. Três enunciados imprecisos foram reescritos depois dela.</dd></div>
+<div><dt>3.494</dt><dd>questões anteriores comparadas com o simulado do vídeo, sem alerta de semelhança.</dd></div>
+<div><dt>124</dt><dd>testes automáticos do código, todos aprovados.</dd></div>
+</dl>
+<div class="two">
+<div><h3>Decisões do projeto</h3><ul>
+<li>A prova só é montada depois que edital e provas anteriores foram lidos ou a falta deles foi registrada.</li>
+<li>Quando uma questão muda, só ela volta para a revisão.</li>
+<li>O texto baixado da internet é tratado como dado. Se trouxer instruções para a IA, elas são ignoradas.</li>
+<li>Toda entrega informa as fontes usadas e o que não foi encontrado.</li>
+</ul></div>
+<div><h3>O que ainda não faz</h3><ul>
+<li>Não usa radiografia, eletrocardiograma, lâmina nem foto. Gráficos e diagramas, sim.</li>
+<li>O nível de dificuldade é uma estimativa. Falta medir com turmas reais.</li>
+<li>A comparação cobre as provas do acervo, não toda a internet.</li>
+<li>Não substitui a leitura de um professor da área.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band end"><div class="in">
+<h2>Procuro um cursinho para o primeiro piloto</h2>
+<p>Você escolhe a prova, eu preparo um simulado e o seu professor avalia. Me chame no LinkedIn ou use o contato do meu perfil no GitHub.</p>
+<a class="btn" href="https://github.com/LucasBetioli123">Falar com Lucas Betioli</a>
+</div></section>
+</main>
+
+<footer class="band"><div class="in"><p>Material independente, sem vínculo com as instituições citadas. Os nomes indicam só o estilo de referência. © 2026 Lucas Betioli.</p></div></footer>
+
+<script>
+{
+const Q=[
+{n:'Física médica',t:'Um próton (m = 1,67 × 10⁻²⁷ kg; q = 1,6 × 10⁻¹⁹ C) move-se a 2,0 × 10⁷ m/s, perpendicularmente a um campo magnético uniforme de 1,5 T.\n\nDesprezando efeitos relativísticos, o raio da trajetória é de aproximadamente:',o:['7,0 cm.','21 cm.','14 cm.','31 cm.'],c:2,w:'A força magnética é a resultante centrípeta: qvB = mv²/r, logo r = mv/(qB) ≈ 0,14 m. Multiplicar por B em vez de dividir leva a cerca de 31 cm.'},
+{n:'Enfermagem',t:'Foram prescritos 500 mL de solução fisiológica a 0,9% para infusão em 4 horas, com equipo de macrogotas (20 gotas = 1 mL).\n\nO gotejamento deve ser ajustado para aproximadamente:',o:['21 gotas por minuto.','83 gotas por minuto.','125 gotas por minuto.','42 gotas por minuto.'],c:3,w:'500 mL × 20 = 10.000 gotas. Em 4 horas há 240 minutos. Logo, 10.000/240 ≈ 42 gotas por minuto. O valor 125 é a vazão em mL por hora.'},
+{n:'Neurologia',t:'Homem de 60 anos apresenta vertigem súbita, disfagia e rouquidão. O exame mostra síndrome de Horner à direita, ataxia dos membros direitos e perda da sensibilidade dolorosa e térmica na face direita e no hemicorpo esquerdo. A força é normal.\n\nA lesão localiza-se:',o:['na região lateral do bulbo, à direita.','na região medial do bulbo, à esquerda.','na base da ponte, à direita.','na cápsula interna, à esquerda.'],c:0,w:'É a síndrome de Wallenberg. A perda sensitiva é cruzada: face do lado da lesão e corpo do lado oposto. A força normal afasta a base da ponte e a cápsula interna.'},
+{n:'Polícia Militar',t:'Considere as premissas: “Se há ocorrência, a guarnição se desloca” e “A guarnição se deslocou”.\n\nA conclusão “Houve ocorrência” decorre logicamente dessas premissas.',o:['Certo','Errado'],l:'CE',c:1,w:'É a falácia da afirmação do consequente. De P → Q e Q não se conclui P: a guarnição pode ter se deslocado por outro motivo, como uma ronda.'}];
+const P=[
+['fisica-medica','Residência em Física Médica','25 questões, com parte em inglês'],
+['neurologia','Neurologia','15 casos clínicos curtos'],
+['enfermagem','Residência em Enfermagem','10 questões de SUS e específicas'],
+['policia-militar','Soldado da PM do Maranhão','20 itens de certo ou errado'],
+['prefeitura-guariba','Prefeitura de Guariba','30 questões para assistente administrativo'],
+['segunda-fase','Segunda fase','4 questões discursivas, com critérios de correção',1]];
+const $=i=>document.getElementById(i);
+$('tabs').innerHTML=Q.map((q,i)=>`<button type="button" data-i="${i}">${q.n}</button>`).join('');
+const show=(i,m)=>{const q=Q[i],L=q.l||'ABCD';
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',+b.dataset.i===i);
+ $('q').innerHTML=`<p>${q.t}</p>`+q.o.map((o,k)=>`<button type="button" class="op${m==null?'':k===q.c?' ok':k===m?' no':''}" data-k="${k}"${m==null?'':' disabled'}><i><b>${L[k]}</b></i>${o}</button>`).join('')+(m==null?'':`<div class="why"><p><strong>${m===q.c?'Certa resposta.':'A resposta é '+L[q.c]+'.'}</strong> ${q.w}</p></div>`);
+ $('q').onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled)show(i,+b.dataset.k)}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+show(0);
+$('set').innerHTML=P.map(([f,n,d,r])=>`<li><a class="pg" href="provas/${f}-caderno.pdf" aria-label="Abrir o caderno: ${n}"><img loading="lazy" src="img/${f}.jpg" alt=""></a><h3>${n}</h3><p>${d}</p><div class="dl"><a href="provas/${f}-caderno.pdf">Caderno</a><a href="provas/${f}-gabarito.pdf">Gabarito</a>${r?`<a href="provas/${f}-respostas.pdf">Folha de respostas</a>`:''}</div></li>`).join('');
+}
+</script>
+</body>
+</html>
